@@ -1,0 +1,31 @@
+# ============================================================
+# Jarvis Voice Assistant — Python Dependencies
+# Tested on Python 3.10 and 3.11
+# ============================================================
+
+# --- Audio I/O ---
+pyaudio==0.2.14
+numpy>=1.24,<2.0
+scipy>=1.10
+soundfile>=0.12
+
+# --- Voice Activity Detection ---
+# silero-vad pulls in torch + torchaudio (CPU build)
+torch>=2.1
+torchaudio>=2.1
+silero-vad>=5.0
+
+# --- Wake Word Detection ---
+openwakeword>=0.6.0
+
+# --- Speech-to-Text ---
+faster-whisper>=1.0.0
+
+# --- LLM client (talks to local Ollama daemon) ---
+ollama>=0.3.0
+
+# --- TTS fallback (used when Piper binary is not available) ---
+pyttsx3>=2.90
+
+# NOTE: For PyTorch CPU-only wheels (smaller download), install with:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu

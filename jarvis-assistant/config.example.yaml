@@ -1,0 +1,65 @@
+# ============================================================
+# Jarvis — Example Configuration
+# ------------------------------------------------------------
+# Copy this file to `config.yaml` and edit the values to match
+# your environment. Values here override the built-in defaults.
+#
+# Most users will only need to change `ollama.model` and
+# `tts.piper_voice` to point at the assets they downloaded.
+# ============================================================
+
+# --- Audio pipeline ---
+audio:
+  sample_rate: 16000          # Hz — fixed by Silero-VAD; do not change
+  chunk_samples: 512          # 32 ms at 16 kHz
+  channels: 1                 # mono
+  input_device_index: null    # null = system default; integer to pin a device
+
+# --- Voice Activity Detection (Silero) ---
+vad:
+  threshold: 0.5              # 0.0–1.0; higher = stricter speech gate
+  speech_smooth_chunks: 3     # consecutive speech chunks before forwarding
+  preroll_ms: 300             # audio prepended on speech onset
+  silence_tail_sec: 1.5       # end-of-command silence to stop recording
+  hard_record_ceiling_sec: 15 # safety cap on a single command
+
+# --- Wake word (openWakeWord) ---
+wake_word:
+  name: "hey_jarvis"          # also supports "alexa", "hey_mycroft", etc.
+  threshold: 0.5              # activation score
+  cooldown_sec: 1.0           # min seconds between detections
+
+# --- Speech-to-Text (faster-whisper) ---
+stt:
+  model: "base"               # tiny | base | small | medium | large-v3
+  device: "cpu"               # cpu | cuda
+  compute_type: "int8"        # int8 | int8_float16 | float16 | float32
+  language: "en"
+  beam_size: 1
+  vad_filter: true
+
+# --- LLM (Ollama) ---
+ollama:
+  host: "http://localhost:11434"
+  model: "phi3"               # phi3 | llama3.2:3b | qwen2.5:3b | mistral
+  timeout_sec: 20
+  history_turns: 6            # rolling conversation memory
+  temperature: 0.7
+  max_tokens: 200
+  system_prompt: >
+    You are Jarvis, a witty and concise AI assistant.
+    Respond conversationally in 2-3 sentences maximum.
+    Never use markdown, bullet points, code blocks, or emojis —
+    your output will be spoken aloud.
+
+# --- Text-to-Speech ---
+tts:
+  engine: "piper"             # piper | pyttsx3
+  piper_binary: "piper"       # name or absolute path
+  piper_voice: "voices/en_US-lessac-medium.onnx"
+  fallback_to_pyttsx3: true   # auto-switch if Piper is missing
+
+# --- Logging ---
+logging:
+  level: "INFO"               # DEBUG | INFO | WARNING | ERROR
+  show_thread_names: true
